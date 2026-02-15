@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angsuman Bhanjdeo | Commercial Leader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Porsche/Premium Palette */
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --card-hover: #181818;
+            --text-main: #f0f0f0;
+            --text-muted: #999999;
+            --accent: #d5001c;
+            /* Porsche Red */
+            --white: #ffffff;
+            --border: #222222;
+            --transition: cubic-bezier(0.22, 1, 0.36, 1);
+            /* Custom ease-out */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .btn {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: opacity 1s var(--transition), transform 1s var(--transition);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* --- Typography --- */
+        .text-red {
+            color: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 80px;
+            color: var(--white);
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 20px auto 0;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 70%);
+            padding: 120px 20px;
+            position: relative;
+        }
+
+        .hero-tag {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            margin-bottom: 24px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .hero-bio {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--white);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border-color: var(--border);
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--white);
+            background: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Stats Grid */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+            padding-top: 40px;
+            width: 100%;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-val {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* --- Journey --- */
+        .role-wrapper {
+            margin-bottom: 80px;
+        }
+
+        .role-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .company-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .company-logo {
+            width: 56px;
+            height: 56px;
+            background: #ffffff;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            border-radius: 2px;
+        }
+
+        .role-info h3 {
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .role-info span {
+            color: var(--accent);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .role-date {
+            font-family: 'Oswald', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 50px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .grid-col h4 {
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .grid-col p {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .role-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .role-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .company-header {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* --- Skills --- */
+        .skills-section {
+            background: #080808;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-tile {
+            background: var(--card-bg);
+            padding: 40px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .skill-tile:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            background: var(--card-hover);
+        }
+
+        .skill-cat {
+            font-size: 1.1rem;
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 12px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 14px;
+            border: 1px solid #333;
+            color: #ccc;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        /* --- Marquee --- */
+        .marquee-section {
+            padding: 120px 0;
+            background: #000;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 40px;
+            animation: scroll 60s linear infinite;
+            /* Slower, smoother scroll */
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .endorsement-card {
+            width: 450px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            flex-shrink: 0;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .endorsement-card:hover {
+            transform: translateY(-5px);
+            border-color: #333;
+        }
+
+        .endorsement-card::before {
+            content: '“';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .e-text {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: #ddd;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+
+        .e-author {
+            font-family: 'Oswald', sans-serif;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .e-role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- Contact --- */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .contact-tile {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 60px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            height: 100%;
+        }
+
+        .contact-tile:hover {
+            border-color: var(--accent);
+            background: var(--card-hover);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .contact-tile:hover .icon-box {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .tile-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.2em;
+        }
+
+        .tile-val {
+            font-family: 'Oswald', sans-serif;
+            color: var(--white);
+            font-size: 1rem;
+            overflow-wrap: break-word;
+        }
+
+        /* SVG Icons */
+        svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <div class="reveal">
+                <div class="hero-tag">Welcome to My Journey</div>
+                <h1>Angsuman Bhanjdeo<br><span class="text-red">Senior Commercial Leader</span></h1>
+                <h2 style="font-size: 1.2rem; color: #666; font-weight: 300; margin-top: -10px; margin-bottom: 30px;"></h2>
+            </div>
+
+            <p class="hero-bio reveal stagger-1">
+                8+ years driving revenue growth across Manufacturing, E-commerce, and Subscription businesses. Curious mind. Strategic thinker.
+                Obsessed with solving complex commercial challenges that move businesses forward.
+            </p>
+
+            <div class="hero-buttons reveal stagger-2">
+                <a href="#journey" class="btn btn-primary">Explore My Story</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+
+            <div class="hero-stats reveal stagger-3">
+                <div class="stat-item">
+                    <div class="stat-val">8+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">£75M+</div>
+                    <div class="stat-label">P&L Managed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">4</div>
+                    <div class="stat-label">Industries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">Multiple</div>
+                    <div class="stat-label">Teams Led</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- JOURNEY -->
+    <section id="journey">
+        <div class="container">
+            <h2 class="section-title reveal">My Journey</h2>
+
+            <!-- Sky UK (Current) -->
+            <div class="role-wrapper reveal">
+                <div class="role-header">
+                    <div class="company-header">
+                        <div class="company-logo"
+                            style="background: linear-gradient(135deg, #0073e6, #00bfff); color: white;">S</div>
+                        <div class="role-info">
+                            <h3>Senior Commercial Manager</h3>
+                            <span>SKY UK</span>
+                        </div>
+                    </div>
+                    <div class="role-date">July 2025 - Present</div>
+                </div>
+                <div class="role-grid">
+                    <div class="grid-col">
+                        <h4>The Story</h4>
+                        <p>Stepping into a leadership role, I now mentor teams while delivering executive-level insights
+                            that shape Sky's customer growth strategy. This is where curiosity meets leadership.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Challenge</h4>
+                        <p>Delivering C-suite insights and championing team development to enhance system scalability. I am currently prioritizing long-term projects that solidify our operational foundation and on enabling other teams by leveraging our expertise in builing processes  .</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Impact</h4>
+                        <p> This projects would further accelerate speed-to-insight while fostering  confidence in our reporting suite.Upskilling the team today would ensure expertise and high-performance standards that scale long after the initial rollout</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sky UK (Prev) -->
+            <div class="role-wrapper reveal">
+                <div class="role-header">
+                    <div class="company-header">
+                        <div class="company-logo"
+                            style="background: linear-gradient(135deg, #0073e6, #00bfff); color: white;">S</div>
+                        <div class="role-info">
+                            <h3>Trading Performance Manager</h3>
+                            <span>SKY UK</span>
+                        </div>
+                    </div>
+                    <div class="role-date">May 2023 - June 2025</div>
+                </div>
+                <div class="role-grid">
+                    <div class="grid-col">
+                        <h4>The Story</h4>
+                        <p> Managing complex datasets and
+                            automating workflows taught me how to scale impact beyond individual contributions.Here's where I realized the power of problem-solving with data and collaborting with multiple teams on a regular basis</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Challenge</h4>
+                        <p>Sky had manual, time-consuming reporting processes that delayed strategic decisions.Veracity of outputs produced led to substantial time being spent on veryfying outputs as opposed to focusing on insights from it.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Impact</h4>
+                        <p>Served as the Subject Matter Expert (SME) in designing robust, automated reporting systems. By leveraging available tools and Power Query, built trusted, scalable processes that accelerated decision-making and increased stakeholder confidence</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Amazon -->
+            <div class="role-wrapper reveal">
+                <div class="role-header">
+                    <div class="company-header">
+                        <div class="company-logo" style="background: #ff9900; color: #000;">A</div>
+                        <div class="role-info">
+                            <h3>Commercial Category Manager</h3>
+                            <span>AMAZON INDIA</span>
+                        </div>
+                    </div>
+                    <div class="role-date">May 2022 - Aug 2022</div>
+                </div>
+                <div class="role-grid">
+                    <div class="grid-col">
+                        <h4>The Story</h4>
+                        <p>This was my deep dive into the world of high-stakes commerce. Juggling Apple, Samsung, and
+                            OnePlus accounts taught me negotiation, strategy, and the art of win-win solutions.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Challenge</h4>
+                        <p>TThe smartwatch category was in a phase of rapid expansion. With competition at a fever pitch, the winning strategy was to pivot towards understanding segment-specific requirements and addressing unmet needs through targeted value propositions.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Impact</h4>
+                        <p> Secured exclusive deal for Apple
+                         Watch. Onboarded new sellers adding £3.7Mn incremental GMV.Grew revenue through targetted CRO.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tata Steel -->
+            <div class="role-wrapper reveal">
+                <div class="role-header">
+                    <div class="company-header">
+                        <div class="company-logo" style="background: #28377d; color: white;">T</div>
+                        <div class="role-info">
+                            <h3>National Account Manager</h3>
+                            <span>TATA STEEL</span>
+                        </div>
+                    </div>
+                    <div class="role-date">Apr 2018 - Apr 2022</div>
+                </div>
+                <div class="role-grid">
+                    <div class="grid-col">
+                        <h4>The Story</h4>
+                        <p>At Tata Steel, I learned the fundamentals of B2B commerce - understanding customer needs,
+                            building long-term partnerships, and solving complex supply chain challenges.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Challenge</h4>
+                        <p>Key accounts were dispersed, vendor relationships were fragmented, and working capital was
+                            bleeding through inefficient inventory management.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Impact</h4>
+                        <p>Increased Daimler vendor share from 30% to 80%. Reduced overdue balance by £0.4Mn/month.
+                            Eliminated dependency on discounts while saving 5% of revenue annually.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Infosys -->
+            <div class="role-wrapper reveal">
+                <div class="role-header">
+                    <div class="company-header">
+                        <div class="company-logo" style="background: #007cc3; color: white;">I</div>
+                        <div class="role-info">
+                            <h3>Systems Engineer</h3>
+                            <span>INFOSYS</span>
+                        </div>
+                    </div>
+                    <div class="role-date">July 2014 - Jun 2016</div>
+                </div>
+                <div class="role-grid">
+                    <div class="grid-col">
+                        <h4>The Story</h4>
+                        <p>My first real job. A systems engineer learning to code, but more importantly - learning to
+                            think like a problem-solver. Every plugin I built taught me technology is a tool for real
+                            problems.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Challenge</h4>
+                        <p>FlexPLM had performance bottlenecks. The product needed optimization and feature enhancements
+                            to meet client needs.</p>
+                    </div>
+                    <div class="grid-col">
+                        <h4>The Impact</h4>
+                        <p>Developed cost-saving solutions saving £200,000/annum. Enhanced product performance by
+                            developing optimized plug-ins. Built the foundation for my commercial career.</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title reveal">Skills & Expertise</h2>
+            <div class="skills-grid reveal">
+                <!-- Commercial -->
+                <div class="skill-tile">
+                    <div class="skill-cat">Commercial & Strategy</div>
+                    <div class="skill-list">
+                        <div class="tag">Revenue Growth Management</div>
+                        <div class="tag">P&L Ownership (£75M+)</div>
+                        <div class="tag">Price Elasticity</div>
+                        <div class="tag">Churn Management</div>
+                        <div class="tag">GTM Strategy</div>
+                        <div class="tag">Category Management</div>
+                    </div>
+                </div>
+                <!-- Tech -->
+                <div class="skill-tile">
+                    <div class="skill-cat">Analytical & Technical</div>
+                    <div class="skill-list">
+                        <div class="tag">Generative AI</div>
+                        <div class="tag">Prompt Engineering</div>
+                        <div class="tag">Power Query</div>
+                        <div class="tag">Data Visualization</div>
+                        <div class="tag">Commercial Tech</div>
+                        <div class="tag">Workflow Automation</div>
+                    </div>
+                </div>
+                <!-- Leadership -->
+                <div class="skill-tile">
+                    <div class="skill-cat">Leadership</div>
+                    <div class="skill-list">
+                        <div class="tag">Stakeholder Management</div>
+                        <div class="tag">Team Building</div>
+                        <div class="tag">Negotiation</div>
+                        <div class="tag">Executive Reporting</div>
+                        <div class="tag">Coaching</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECOMMENDATIONS (Marquee) -->
+    <section class="marquee-section">
+        <div class="container" style="text-align: center; margin-bottom: 60px;">
+            <span class="text-red"
+                style="font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase;">Endorsements</span>
+        </div>
+        <div class="marquee-track">
+            <!-- Set 1 -->
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman is one of the most impressive people I have worked with... Within six weeks
+                    he was running our weekly trading cadence without error. We literally threw the kitchen sink at him!
+                    He has a mind that I can only liken to a sponge."</p>
+                <div class="e-author">Paul Elmore</div>
+                <div class="e-role">Senior Anaplan Specialist, Sky</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Working with Angsuman was a real pleasure. I found him as someone who has great
+                    experience... He is always capable of adapting to new working environments and understood the
+                    systems and processes at Amazon very quickly."</p>
+                <div class="e-author">Achyut Goel</div>
+                <div class="e-role">Performance Marketing, Samsung/Amazon</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"His hands-on approach to leadership and powerful personality gained him the respect
+                    of the team. A joy to work with, he never refuses when you ask him for help & is able to present
+                    creative solutions."</p>
+                <div class="e-author">Sailee Ladole</div>
+                <div class="e-role">Manager, Amazon Retail / Nykaa</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman is very hard working and always motivated. In a quick span of time, he has
+                    picked up the essentials of vendor management... It has been a great learning experience working
+                    with him."</p>
+                <div class="e-author">Harshitha Pattamatta</div>
+                <div class="e-role">Puma India | Ex-Appario</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Fantastic to work with... amazing person with unique skills! Certainly someone I'd
+                    want to have on my team. He absolutely shines in a fast-paced environment."</p>
+                <div class="e-author">Rishabh Narang</div>
+                <div class="e-role">Sales @ Pidilite</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman is a great team player... He manages cordial relationships with cross
+                    functional teams as well which has helped him out of the way to serve his clients better."</p>
+                <div class="e-author">Parthasarathi NR</div>
+                <div class="e-role">Tata Steel | Ex-Cognizant</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"I found a remarkable competency in him to learn and develop proficiency in new
+                    things... He emerged as a well rounded professional, overcoming challenges of the VUCA world."</p>
+                <div class="e-author">Amit Agrawal</div>
+                <div class="e-role">Profitable Growth | Tatas</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman has a knack to build strong relationships with his customers... He can
+                    quickly understand the variables at play and adjust to the given situation."</p>
+                <div class="e-author">Dhruv Vijapuri</div>
+                <div class="e-role">Procurement Strategy</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"A bold leader in making with a balanced personality. Combined with his tech savvy
+                    skills, customer orientated approach and long term thinking, he has been a great asset to Tata
+                    Steel."</p>
+                <div class="e-author">Suman Srikanth Chigilipalli</div>
+                <div class="e-role">Head Sales Manager, Tata Steel</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman was the lynchpin of our Automotive Sales Team... dynamic individual whose
+                    all-round capabilities and technical acumen were on show every time we needed out-of-box solutions."
+                </p>
+                <div class="e-author">Rohit Ranjan</div>
+                <div class="e-role">Tech Sales</div>
+            </div>
+
+            <!-- Set 2 (Duplicate for smooth loop) -->
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman is one of the most impressive people I have worked with... Within six weeks
+                    he was running our weekly trading cadence without error. We literally threw the kitchen sink at him!
+                    He has a mind that I can only liken to a sponge."</p>
+                <div class="e-author">Paul Elmore</div>
+                <div class="e-role">Senior Anaplan Specialist, Sky</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Working with Angsuman was a real pleasure. I found him as someone who has great
+                    experience... He is always capable of adapting to new working environments and understood the
+                    systems and processes at Amazon very quickly."</p>
+                <div class="e-author">Achyut Goel</div>
+                <div class="e-role">Performance Marketing, Samsung/Amazon</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"His hands-on approach to leadership and powerful personality gained him the respect
+                    of the team. A joy to work with, he never refuses when you ask him for help & is able to present
+                    creative solutions."</p>
+                <div class="e-author">Sailee Ladole</div>
+                <div class="e-role">Manager, Amazon Retail / Nykaa</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman is very hard working and always motivated. In a quick span of time, he has
+                    picked up the essentials of vendor management... It has been a great learning experience working
+                    with him."</p>
+                <div class="e-author">Harshitha Pattamatta</div>
+                <div class="e-role">Puma India | Ex-Appario</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Fantastic to work with... amazing person with unique skills! Certainly someone I'd
+                    want to have on my team. He absolutely shines in a fast-paced environment."</p>
+                <div class="e-author">Rishabh Narang</div>
+                <div class="e-role">Sales @ Pidilite</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman is a great team player... He manages cordial relationships with cross
+                    functional teams as well which has helped him out of the way to serve his clients better."</p>
+                <div class="e-author">Parthasarathi NR</div>
+                <div class="e-role">Tata Steel | Ex-Cognizant</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"I found a remarkable competency in him to learn and develop proficiency in new
+                    things... He emerged as a well rounded professional, overcoming challenges of the VUCA world."</p>
+                <div class="e-author">Amit Agrawal</div>
+                <div class="e-role">Profitable Growth | Tatas</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman has a knack to build strong relationships with his customers... He can
+                    quickly understand the variables at play and adjust to the given situation."</p>
+                <div class="e-author">Dhruv Vijapuri</div>
+                <div class="e-role">Procurement Strategy</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"A bold leader in making with a balanced personality. Combined with his tech savvy
+                    skills, customer orientated approach and long term thinking, he has been a great asset to Tata
+                    Steel."</p>
+                <div class="e-author">Suman Srikanth Chigilipalli</div>
+                <div class="e-role">Head Sales Manager, Tata Steel</div>
+            </div>
+            <div class="endorsement-card">
+                <p class="e-text">"Angsuman was the lynchpin of our Automotive Sales Team... dynamic individual whose
+                    all-round capabilities and technical acumen were on show every time we needed out-of-box solutions."
+                </p>
+                <div class="e-author">Rohit Ranjan</div>
+                <div class="e-role">Tech Sales</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT (4 Tiles) -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title reveal" style="text-align: center;">Let's Connect</h2>
+            <div class="contact-grid reveal">
+
+                <a href="mailto:angsumanbhanjdeo@gmail.com" class="contact-tile">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="tile-label">Email</div>
+                    <div class="tile-val" style="font-size: 0.9rem">angsumanbhanjdeo@gmail.com</div>
+                </a>
+
+                <a href="https://linkedin.com/in/angsumanbhanjdeo" target="_blank" class="contact-tile">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="tile-label">LinkedIn</div>
+                    <div class="tile-val">/in/angsumanbhanjdeo</div>
+                </a>
+
+                <a href="tel:+447417436179" class="contact-tile">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="tile-label">Phone</div>
+                    <div class="tile-val">+44 7417 436 179</div>
+                </a>
+
+                <div class="contact-tile" style="cursor: default;">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="tile-label">Location</div>
+                    <div class="tile-val">London, UK</div>
+                </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 80px; color: #555; font-size: 0.8rem;">
+                © 2025 Angsuman Bhanjdeo. Built with creativity and crafted for impact.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- Reveal Animations ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
